@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bongies Ventures & Apartments</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f7f7;
+      color: #333;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-style: italic;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .features, .booking {
+      margin-bottom: 30px;
+    }
+    h2 {
+      color: #444;
+      margin-bottom: 10px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li::before {
+      content: "✔ ";
+      color: #27ae60;
+    }
+    form {
+      display: grid;
+      gap: 15px;
+    }
+    input, select, textarea, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+    button {
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #219150;
+    }
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bongies Ventures & Apartments</h1>
+    <p>Your Comfort, Our Concern</p>
+  </header>
+
+  <div class="container">
+    <section class="features">
+      <h2>Why Choose Us?</h2>
+      <ul>
+        <li>Spacious, fully furnished serviced apartments</li>
+        <li>24/7 power and security</li>
+        <li>Cable Television</li>
+        <li>Fully equipped kitchen & laundry</li>
+        <li>Prime location near market, restaurants & airport</li>
+        <li>Flexible daily and monthly rates</li>
+      </ul>
+    </section>
+
+    <section class="booking">
+      <h2>Book Your Stay</h2>
+      <form id="bookingForm">
+        <input type="text" id="name" name="name" placeholder="Full Name" required />
+        <input type="email" id="email" name="email" placeholder="Email Address" required />
+        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required />
+        <label>Check-in Date:</label>
+        <input type="date" id="checkin" name="checkin" required />
+        <label>Check-out Date:</label>
+        <input type="date" id="checkout" name="checkout" required />
+        <label>Number of Guests:</label>
+        <select id="guests" name="guests">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4+</option>
+        </select>
+        <textarea id="notes" name="notes" placeholder="Any special requests?"></textarea>
+        <button type="submit">Submit Booking Request</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Bongies Ventures & Apartments | Contact: edmondedem@gmail.com</p>
+  </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        checkin: document.getElementById('checkin').value,
+        checkout: document.getElementById('checkout').value,
+        guests: document.getElementById('guests').value,
+        notes: document.getElementById('notes').value,
+      };
+
+      // Updated Google Apps Script Web App URL
+      const scriptURL = "https://script.google.com/macros/s/AKfycbwlVqGL0OfTGd4D-48HDhbuIcL_LAL71nBPKUtn2JR3hVuKq12SnhK23fgpprE4n5J3hw/exec";
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: new URLSearchParams(formData)
+      })
+      .then(res => res.text())
+      .then(response => {
+        alert("Booking submitted successfully! We will contact you shortly.");
+        document.getElementById('bookingForm').reset();
+      })
+      .catch(err => {
+        alert("Something went wrong. Please try again.");
+        console.error(err);
+      });
+    });
+  </script>
+</body>
+</html>
